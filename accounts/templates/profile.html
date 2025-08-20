@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+  {% if profile_user.avatar %}
+    <img src="{{ profile_user.avatar.url }}" class="rounded-circle me-3" width="80" height="80" alt="">
+  {% else %}
+    <img src="{% static 'images/default-avatar.png' %}" class="rounded-circle me-3" width="80" height="80" alt="">
+  {% endif %}
+  <div>
+    <h4>@{{ profile_user.username }}</h4>
+    <p class="text-muted mb-1">{{ profile_user.email }}</p>
+    <p>{{ profile_user.bio|linebreaksbr }}</p>
+    {% if user == profile_user %}
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+    {% else %}
+      <a class="btn btn-sm btn-outline-success" href="{% url 'friends:send' profile_user.username %}">Add Friend</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'directmessages:chat' profile_user.username %}">Message</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

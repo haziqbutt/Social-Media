@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit profile</h3>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  {% comment %} Image preview element (only render src when avatar exists) {% endcomment %}
+  {% if user.avatar %}
+    <img id="avatar-image-preview"
+         class="jx-image-preview"
+         alt="Preview"
+         src="{{ user.avatar.url }}"
+         style="max-width: 200px; margin-top: 10px;">
+  {% else %}
+    <img id="avatar-image-preview"
+         class="jx-image-preview d-none"
+         alt="Preview"
+         style="max-width: 200px; margin-top: 10px;">
+  {% endif %}
+
+  <button class="btn btn-primary">Save</button>
+</form>
+
+{% endblock %}

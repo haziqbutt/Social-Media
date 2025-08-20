@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>New Post</h3>
+<h3>New Post</h3>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <!-- Image preview element -->
+  <img id="post-image-preview" class="jx-image-preview" alt="Preview" style="max-width: 300px; display: none; margin-top: 10px;" />
+
+  <button class="btn btn-primary">Publish</button>
+</form>
+{% endblock %}

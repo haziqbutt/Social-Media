@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex align-items-center mb-2">
+      {% if post.author.avatar %}
+        <img src="{{ post.author.avatar.url }}" class="rounded-circle me-2" width="40" height="40" alt="avatar">
+      {% else %}
+        <img src="{% static 'images/default-avatar.png' %}" class="rounded-circle me-2" width="40" height="40" alt="avatar">
+      {% endif %}
+      <a href="{% url 'accounts:profile' post.author.username %}" class="fw-bold">@{{ post.author.username }}</a>
+      <small class="text-muted ms-2">{{ post.created_at|timesince }} ago</small>
+    </div>
+
+    <p>{{ post.body|linebreaksbr }}</p>
+
+    {% if post.image %}
+      <img src="{{ post.image.url }}" class="img-fluid rounded mb-2" alt="post image">
+    {% endif %}
+
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'posts:like_toggle' post.id %}">
+      Like ({{ post.likes.count }})
+    </a>
+  </div>
+</div>
+
+<h5>Comments</h5>
+{% for c in post.comments.all %}
+  <div class="border rounded p-2 mb-2">
+    <b>@{{ c.author.username }}</b> &middot;
+    <small class="text-muted">{{ c.created_at|timesince }} ago</small><br>
+    {{ c.body|linebreaksbr }}
+  </div>
+{% empty %}
+  <p>No comments yet.</p>
+{% endfor %}
+
+<form method="post" action="{% url 'posts:comment_add' post.id %}" class="mt-3">
+  {% csrf_token %}
+  <div class="mb-2">{{ form.body }}</div>
+  <button class="btn btn-sm btn-primary">Comment</button>
+</form>
+{% endblock %}

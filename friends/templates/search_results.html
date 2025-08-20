@@ -1,0 +1,8 @@
+<h4>Results for "{{ q }}"</h4>
+<ul>
+  {% for u in results %}
+    <li>@{{ u.username }} (id={{ u.id }})</li>
+  {% empty %}
+    <li>No matches.</li>
+  {% endfor %}
+</ul>
